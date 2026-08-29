@@ -31,6 +31,5 @@ then
 	echo "}" >> /tmp/wpa_supplicant.conf
 fi
 
-# Apply the wireless interface preference (see /usr/bin/kiosk-wlan-preference):
-# this brings up the preferred interface and takes competing ones down.
-/usr/bin/kiosk-wlan-preference
+rfkill unblock all || true
+iw wlan1 set power_save off || true
