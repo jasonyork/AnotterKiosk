@@ -1,0 +1,9 @@
+[Unit]
+Description=Re-apply wireless interface preference after hotplug (debounced)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/kiosk-wlan-settle
+
+[Install]
+WantedBy=multi-user.target

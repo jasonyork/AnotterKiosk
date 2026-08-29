@@ -1,5 +1,7 @@
 # Keep the built-in WiFi (wlan0) from being active while a USB WiFi adapter
-# (wlan1) is present. Re-run kiosk-wifi so only the preferred interface stays
-# up (see /usr/bin/kiosk-wifi for the preference logic).
-SUBSYSTEM=="net", ACTION=="add",    KERNEL=="wlan1", RUN+="/usr/bin/systemctl --no-block restart kiosk-wifi.service"
-SUBSYSTEM=="net", ACTION=="remove", KERNEL=="wlan1", RUN+="/usr/bin/systemctl --no-block restart kiosk-wifi.service"
+# (wlan1) is present. On hotplug, start the debounced settle service: it waits
+# out any momentary USB re-enumeration, then re-applies the interface
+# preference (see /usr/bin/kiosk-wlan-preference). Starting (rather than
+# restarting) collapses multiple rapid events into a single run.
+SUBSYSTEM=="net", ACTION=="add",    KERNEL=="wlan1", RUN+="/usr/bin/systemctl --no-block start kiosk-wlan-settle.service"
+SUBSYSTEM=="net", ACTION=="remove", KERNEL=="wlan1", RUN+="/usr/bin/systemctl --no-block start kiosk-wlan-settle.service"
