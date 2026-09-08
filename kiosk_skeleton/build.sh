@@ -5,7 +5,7 @@ set -x -e
 apt update
 
 APT_LISTCHANGES_FRONTEND=none DEBIAN_FRONTEND=noninteractive apt dist-upgrade -y --option=Dpkg::Options::=--force-confdef
-DEBIAN_FRONTEND=noninteractive apt install -y wget curl fonts-noto-color-emoji lightdm openbox nginx php-fpm php-cli chromium autossh unclutter x11-xserver-utils xdotool htop nano openssh-server rsync x11vnc lm-sensors ntpsec-ntpdate scrot wireless-regdb fontconfig console-data ifupdown iproute2 wpasupplicant iw wireless-tools haveged rfkill fbi feh
+DEBIAN_FRONTEND=noninteractive apt install -y wget curl fonts-noto-color-emoji lightdm openbox nginx php-fpm php-cli surf autossh unclutter x11-xserver-utils xdotool htop nano openssh-server rsync x11vnc lm-sensors ntpsec-ntpdate scrot wireless-regdb fontconfig console-data ifupdown iproute2 wpasupplicant iw wireless-tools haveged rfkill fbi feh
 
 rsync -a --chown=root:root "/kiosk_skeleton/." "/"
 
@@ -31,8 +31,6 @@ apt remove -y network-manager || true
 chown -hR 0:0 /etc/sudoers.d/
 chown -hR www-data:www-data /var/www/html/
 
-mkdir -p /home/pi/.config/chromium/
-chown -hR 1000:1000 /home/pi/.config/chromium/
 mkdir -p /home/pi/.cache
 chown -hR 1000:1000 /home/pi/.cache
 mkdir -p /home/pi/.pki/
@@ -55,7 +53,6 @@ echo "tmpfs		/var/lib/dhcp	tmpfs	defaults,noatime,nosuid,size=30m    0 0" >> /et
 echo "tmpfs		/var/lib/nginx	tmpfs	defaults,noatime,nosuid,size=30m    0 0" >> /etc/fstab
 echo "tmpfs		/var/lib/private	tmpfs	defaults,noatime,nosuid,size=30m    0 0" >> /etc/fstab
 echo "tmpfs		/home/pi/.cache tmpfs mode=0755,nosuid,nodev,uid=1000,gid=1000  0       0" >> /etc/fstab
-echo "tmpfs		/home/pi/.config/chromium/ tmpfs mode=0755,nosuid,nodev,uid=1000,gid=1000  0       0" >> /etc/fstab
 echo "tmpfs		/home/pi/.pki/ tmpfs mode=0755,nosuid,nodev,uid=1000,gid=1000  0       0" >> /etc/fstab
 echo "tmpfs		/home/pi/.ssh/ tmpfs mode=0700,nosuid,nodev,uid=1000,gid=1000  0       0" >> /etc/fstab
 echo "tmpfs		/root/.ssh/ tmpfs mode=0700,nosuid,nodev,uid=0,gid=0  0       0" >> /etc/fstab
@@ -122,8 +119,8 @@ systemctl enable glamor-test || true
 systemctl enable rp1-test || true
 
 # generate a version info/build info file
-echo -n "Chromium version: " >> /version-info
-dpkg --list | grep "ii  chromium " >> /version-info
+echo -n "surf version: " >> /version-info
+dpkg --list | grep "ii  surf " >> /version-info
 
 echo -n "Linux kernel version: " >> /version-info
 ls /lib/modules/  | sort -r | head -n 1 >> /version-info
