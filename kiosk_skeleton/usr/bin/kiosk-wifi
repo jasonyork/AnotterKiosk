@@ -32,4 +32,4 @@ then
 fi
 
 rfkill unblock all || true
-iw wlan0 set power_save off || true
+iw wlan1 set power_save off || true

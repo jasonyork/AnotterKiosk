@@ -2,5 +2,5 @@
 while true
 do
 	sleep $1
-	rm -r /home/pi/.cache/chromium/Default || true
+	rm -rf /home/pi/.cache/webkitgtk /home/pi/.cache/surf /home/pi/.config/surf 2>/dev/null || true
 done
